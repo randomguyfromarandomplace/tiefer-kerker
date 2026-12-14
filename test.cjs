@@ -96,3 +96,44 @@ game.shoot();assert.equal(e.hp,e.max-1);tick(27);face(e);game.shoot();assert(gam
 game.start(0);const back=game.level.enemies[1];back.x=12.5;back.y=7.5;
 game.level.enemies[0].hp=0;game.shoot();assert.equal(back.hp,back.max);
 console.log('Jump, fall recovery, weapon swap, reload, loot, gas, story ending, hit zones and cover passed.');
+
+// Exercise the menu, desktop pointer lock, narration and automatic fire with browser doubles.
+(s=>{
+let listeners={},els={},values={},frame;
+const fn=()=>{},gl=new Proxy({getProgramParameter:()=>true,getShaderParameter:()=>true},{get:(o,k)=>o[k]||fn});
+const context=new Proxy({canvas:{},createRadialGradient:()=>({addColorStop:fn})},{get:(o,k)=>o[k]||fn});
+function element(id){return els[id]??={focus:fn,select:fn,blur:fn,style:{},firstElementChild:{style:{}},addEventListener:fn,getContext:type=>type==='webgl'?gl:context,replaceChildren:fn,append:fn}}
+const on=(k,f)=>listeners[k]=f;
+const doc={exitPointerLock:fn,getElementById:element,querySelector:element,querySelectorAll:()=>[],addEventListener:on,createElement:element};
+const param={setTargetAtTime:fn,setValueAtTime:fn,linearRampToValueAtTime:fn,exponentialRampToValueAtTime:fn};
+const node=()=>new Proxy({connect(o){return o},start:fn,stop:fn},{get:(o,k)=>o[k]||{...param}});
+class AudioContext{constructor(){return new Proxy({currentTime:1,sampleRate:8000,createBuffer:(c,n)=>({getChannelData:()=>new Float32Array(n)})},{get:(o,k)=>o[k]||node})}}
+let spoken=[];let env={setTimeout:()=>1,clearTimeout:fn,Image:class{},AudioContext,window:{addEventListener:on,SpeechSynthesisUtterance:class{constructor(line){this.text=line}},speechSynthesis:{cancel:fn,speak:v=>spoken.push(v),getVoices:()=>[{name:'Reed',lang:'de-DE',localService:true,voiceURI:'local'}]}},document:doc,devicePixelRatio:1,innerWidth:1280,innerHeight:720,performance:{now:()=>1},requestAnimationFrame:f=>frame=f,matchMedia:()=>({matches:false}),localStorage:{getItem:k=>values[k]??null,setItem:(k,v)=>values[k]=v}};
+env.globalThis=env;
+const code=s.split('<script>').slice(1).map(a=>a.split('</script>')[0]).join('\n').replace('game.emit=notify','globalThis.testgame=game;game.emit=notify');
+new Function(...Object.keys(env),code.replace('class Inventory','class Inventory').replace('const W=30','const TKLevels=globalThis.TKLevels;const W=30').replace('const $=id','const {TK,TKLevels,TKSound}=globalThis;const $=id'))(...Object.values(env));
+frame(10);
+els.minerName.value='   ';els.enrol.onsubmit({preventDefault:fn});if(!els.primary.hidden)throw Error('blank');
+els.minerName.value='Benjamin';els.enrol.onsubmit({preventDefault:fn});
+els.game.requestPointerLock=()=>listeners.pointerlockerror();els.primary.onclick();if(els.overlay.hidden||els.bindInfo.hidden)throw Error('denied');
+let requested=0;
+els.game.requestPointerLock=()=>{requested++;doc.pointerLockElement=els.game;listeners.pointerlockchange()};
+doc.exitPointerLock=()=>{doc.pointerLockElement=null;listeners.pointerlockchange()};
+els.primary.onclick();frame(30);if(!requested)throw Error('lock');
+listeners.keydown({key:' ',preventDefault:fn});frame(45);if(env.testgame.player.z<=0)throw Error("jump");listeners.mousemove({movementX:12,movementY:-30});listeners.mousedown({button:2});listeners.mousedown({button:0});frame(60);
+
+const g=env.testgame;
+if(!spoken.some(v=>v.voice.name==='Reed'&&v.text.includes('Benjamin')&&v.text.includes('Schachtzauberer')))throw Error('narration');
+if(!g.pitch)throw Error('look');
+listeners.mouseup({button:0});g.bag[1]={mag:60,stock:120};g.cool=0;g.equip(1);
+listeners.mousedown({button:0});if(g.rounds!==59)throw Error('press');
+for(let i=1;i<=20;i++)frame(60+20*i);
+if(g.rounds>=58)throw Error('hold');
+listeners.mouseup({button:0});let left=g.rounds;
+for(let i=1;i<=12;i++)frame(460+20*i);
+if(g.rounds!==left)throw Error('release');
+listeners.mousedown({button:0});g.equip(0);if(g.trigger)throw Error('switch');
+listeners.keydown({key:'Escape',preventDefault:fn});if(doc.pointerLockElement)throw Error('unlock');els.primary.onclick();frame(740);if(requested!==2)throw Error('relock');
+doc.exitPointerLock();if(els.overlay.hidden||g.trigger)throw Error('lost lock');
+})(fs.readFileSync('index.html','utf8'));
+console.log('Profile, narration, lock and fire passed');
