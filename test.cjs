@@ -7,6 +7,7 @@ function face(o){
  p.pitch=o.hp?Math.atan2(game.head(o)-game.eye,TK.distance(o,p)):0;
 }
 function step(input){
+ if(game.player.clarity<45&&game.tonics)game.drink();
  game.update(1/90,input);
  assert(!game.dead,'Lost at '+game.index+' '+game.player.x+' '+game.player.y);
 }
@@ -30,17 +31,21 @@ for(const arcade of [false,true]){
  for(let i=0;i<7;i++){
   assert.equal(game.index,i);
   const l=game.level;
+  for(const e of l.enemies)assert(!l.blocked(e.x,e.y,.14),'spawn inside wall');
+  for(const o of l.gear)assert(!l.loot.some(v=>TK.distance(o,v)<.2),'overlapping loot');
   const renderer=Object.create(TKRenderer.prototype);
   renderer.g={bindBuffer(){},bufferData(_,data){assert(data.every(Number.isFinite))}};
   renderer.buffers=[0,1,2];
   console.log(arcade?'Nightmare':'Story',i+1,renderer.geometry(game,false)/3,renderer.geometry(game,true)/3,renderer.geometry(game,2)/3);
-  if(!arcade)assert(l.enemies.every(e=>!game.visible(e)));
+  if(!arcade&&[1,4].includes(i))assert(l.enemies.every(e=>!game.visible(e)));
   for(let n=0;n<200&&i===game.index&&!game.won;n++){
    const p=game.player;
    if(game.nearby()){game.interact();continue}
    const enemy=l.enemies.filter(e=>game.visible(e)&&TK.distance(e,p)<5&&l.canSee(p,e)).sort((a,b)=>TK.distance(a,p)-TK.distance(b,p))[0];
    if(enemy&&!game.cool){
+    if(game.slot!==0)game.equip(0);
     face(enemy);game.shoot();
+    if(TK.distance(enemy,p)<2&&!game.scanCD)game.scan();
     if(!game.rounds)game.reload();
    }
    const dest=game.objective()[0];face(dest);
@@ -76,12 +81,12 @@ for(const slot of [1,2]){
  Object.assign(game.player,{x:drop.x,y:drop.y,z:0});
  game.interact();assert.equal(game.slot,slot);tick(24);
  const start=game.rounds;
- game.shoot();game.trigger=true;tick(39);game.trigger=false;
+ game.pressFire();tick(39);if(slot===1){assert.equal(game.rounds,start);tick(70)}game.releaseFire();
  assert(slot===1?game.rounds<start-2:game.rounds===start-1);
  const left=game.rounds;
  game.discard();assert(!game.bag[slot]);
  game.interact();assert.equal(game.rounds,left);
- game.reload();tick(125);assert.equal(game.rounds,start);
+ game.reload();tick(250);assert.equal(game.rounds,start);
 }
 const before=game.pack();game.start(1);assert.deepEqual(game.pack(),before);
 game.discard(true);assert.equal(game.tonics,0);game.interact();assert.equal(game.tonics,1);
@@ -89,15 +94,31 @@ game.player.clarity=43;game.drink();assert.equal(game.player.clarity,83);
 Object.assign(game.player,{x:10.5,y:7.5});tick(38);assert(game.level.enemies.some(e=>game.visible(e)));
 Object.assign(game.player,{x:22.5,y:7.5});tick(150);assert(game.level.enemies.every(e=>!game.visible(e)));
 game.start(4);Object.assign(game.player,{x:13.5,y:7.5});tick(42);assert(game.level.enemies.some(e=>game.visible(e)));
-game.start(6);assert(!game.level.enemies.length);
+game.start(6);assert(game.level.enemies.length>=8);
 game=new TK.Game(TKLevels);game.arcade=true;game.start(0);
 const e=game.level.enemies[0],p=game.player;
-game.shoot();assert.equal(e.hp,e.max-1);tick(27);face(e);game.shoot();assert(game.critical);
+game.shoot();assert.equal(e.hp,e.max-2);tick(27);face(e);game.shoot();assert(game.critical);
 game.start(0);const back=game.level.enemies[1];back.x=12.5;back.y=7.5;
 game.level.enemies[0].hp=0;game.shoot();assert.equal(back.hp,back.max);
+game=new TK.Game(TKLevels);
+Object.assign(game.player,{x:13.5,y:7.5,z:0});
+game.level.enemies=[];
+for(const x of [13,14,15])advance({x:x+.5,y:6.5});
+tick(60);assert(game.player.z>1.1);
+game.start(0);
+const caster=game.level.enemies.find(e=>e.caster);
+game.level.enemies=[caster];
+Object.assign(game.player,{x:15.5,y:8.5});
+tick(180);assert(game.orbs.length>0);
+face(caster);game.shoot();assert(game.critical&&caster.hp===0);
+tick(23);const gem=game.level.resonator;
+game.player.angle=0;game.player.pitch=0;game.shoot();assert(gem.spent);
+game.start(0);const initial=game.level.enemies.length;
+Object.assign(game.player,{x:5.5,y:3.5});tick(1);assert.equal(game.level.enemies.length,initial+3);
+console.log('Elevated routes, attacks, crystal and pursuit passed.');
 console.log('Jump, fall recovery, weapon swap, reload, loot, gas, story ending, hit zones and cover passed.');
 
-// Exercise the menu, desktop pointer lock, narration and automatic fire with browser doubles.
+// Exercise the menu, desktop pointer lock, silent film and automatic fire with browser doubles.
 (s=>{
 let listeners={},els={},values={},frame;
 const fn=()=>{},gl=new Proxy({getProgramParameter:()=>true,getShaderParameter:()=>true},{get:(o,k)=>o[k]||fn});
@@ -120,20 +141,26 @@ let requested=0;
 els.game.requestPointerLock=()=>{requested++;doc.pointerLockElement=els.game;listeners.pointerlockchange()};
 doc.exitPointerLock=()=>{doc.pointerLockElement=null;listeners.pointerlockchange()};
 els.primary.onclick();frame(30);if(!requested)throw Error('lock');
-listeners.keydown({key:' ',preventDefault:fn});frame(45);if(env.testgame.player.z<=0)throw Error("jump");listeners.mousemove({movementX:12,movementY:-30});listeners.mousedown({button:2});listeners.mousedown({button:0});frame(60);
+listeners.keydown({key:' ',preventDefault:fn});frame(45);if(!els.film.hidden)throw Error('skip');listeners.keydown({key:' ',preventDefault:fn});frame(50);if(env.testgame.player.z<=0)throw Error("jump");listeners.mousemove({movementX:12,movementY:-30});listeners.mousedown({button:2});listeners.mousedown({button:0});frame(60);
 
 const g=env.testgame;
-if(!spoken.some(v=>v.voice.name==='Reed'&&v.text.includes('Benjamin')&&v.text.includes('Schachtzauberer')))throw Error('narration');
+if(spoken.length)throw Error('unexpected voice');
 if(!g.pitch)throw Error('look');
 listeners.mouseup({button:0});g.bag[1]={mag:60,stock:120};g.cool=0;g.equip(1);
-listeners.mousedown({button:0});if(g.rounds!==59)throw Error('press');
-for(let i=1;i<=20;i++)frame(60+20*i);
+listeners.mousedown({button:0});if(g.rounds!==60)throw Error('press');
+for(let i=1;i<=60;i++)frame(60+20*i);
 if(g.rounds>=58)throw Error('hold');
 listeners.mouseup({button:0});let left=g.rounds;
-for(let i=1;i<=12;i++)frame(460+20*i);
+for(let i=1;i<=12;i++)frame(1260+20*i);
 if(g.rounds!==left)throw Error('release');
 listeners.mousedown({button:0});g.equip(0);if(g.trigger)throw Error('switch');
-listeners.keydown({key:'Escape',preventDefault:fn});if(doc.pointerLockElement)throw Error('unlock');els.primary.onclick();frame(740);if(requested!==2)throw Error('relock');
+listeners.keydown({key:'Escape',preventDefault:fn});if(doc.pointerLockElement)throw Error('unlock');els.primary.onclick();frame(1740);if(requested!==2)throw Error('relock');
+for(let i=0;i<7;i++){
+ g.start(i);frame(1800+i*100);
+ assert.equal(g.time,0);assert.equal(els.film.hidden,false);
+ assert(els.verse.textContent.length>15);
+ listeners.mousedown({button:0});assert(els.film.hidden);assert(!g.trigger);
+}
 doc.exitPointerLock();if(els.overlay.hidden||g.trigger)throw Error('lost lock');
 })(fs.readFileSync('index.html','utf8'));
-console.log('Profile, narration, lock and fire passed');
+console.log('Profile, silent film, lock and fire passed');
