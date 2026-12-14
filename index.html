@@ -240,7 +240,7 @@ const W=30,H=16,TAU=Math.PI*2;const names={pickaxe:'Spitzhacke',key:'Schlüssel'
 const specs=[
  {name:'Fäuste',delay:.245,power:2,reach:1.55,arc:.75,tint:0xffba70},
  {name:'Schwert',delay:.43,power:4,reach:2.08,arc:1.02,tint:0xe9f3ff},
- {name:'Speer',delay:.45,power:5,reach:3.32,arc:.29,tint:0x68ffd7},
+ {name:'Speer',delay:.48,power:5,reach:1.72,arc:.22,tint:0x68ffd7},
  {name:'Streitaxt',delay:.76,power:8,reach:1.88,arc:.87,tint:0xff7546},
  {name:'Langbogen',delay:.44,power:4,tint:0xa9ed60},
  {name:'Schild',delay:.49,power:2,reach:1.65,arc:1,tint:0xffd260}
@@ -349,10 +349,10 @@ class Game{constructor(levels,emit=()=>{}){this.levels=levels;this.emit=emit;thi
   this.chain=!kick&&!this.slot&&this.time-this.lastPunch<.62?(this.chain+1)%3:0;
   this.lastPunch=!kick&&!this.slot?this.time:-5;
   kick=kick||this.chain===2;
-  this.aim=false;this.motion=kick?'kick':this.slot===0&&this.chain===1?'left':'right';
+  this.aim=false;this.motion=kick?'kick':this.slot===2?'thrust':this.slot===0&&this.chain===1?'left':'right';
   this.cool=this.stroke=kick?.49:s.delay;
   this.emit('strike',kick?0:this.slot);
-  const reach=kick?1.83:s.reach,arc=kick?.83:s.arc;
+  const reach=kick?1.55:s.reach,arc=kick?.72:s.arc;
   const inside=o=>distance(o,p)<=reach&&l.canSee(p,o)&&Math.abs(angleDiff(Math.atan2(o.y-p.y,o.x-p.x),p.angle))<arc;
   const list=l.enemies.filter(e=>this.visible(e)&&inside(e)&&Math.abs(this.head(e)-p.z-.65)<1.17)
    .sort((a,b)=>distance(a,p)-distance(b,p));
@@ -1613,7 +1613,7 @@ class TKRenderer {
  }
  drawViewModel(game){
     const {ctx:g,w,h}=this,p=game.player,z=game.zoom;
-    const q=game.motion&&game.cool?Math.sin(Math.PI*Math.min(1,game.cool/game.stroke)):0;
+    const progress=game.motion&&game.stroke?1-game.cool/game.stroke:0;\n    const q=game.motion&&game.cool?Math.sin(Math.PI*Math.min(1,game.cool/game.stroke)):0;\n    const jab=game.motion==='thrust'?Math.sin(Math.PI*Math.min(1,progress/.72)):0;
     const bob=p.moving?Math.sin(p.walk)*.014:0,lower=game.switchTime*.68;
     function paint(id,x,y,scale,flip=false,angle=0){
      const [u,v]=sprites[id],size=Math.round(h*scale);
@@ -1621,7 +1621,7 @@ class TKRenderer {
      g.drawImage(pixelSheet,u,v,64,64,-size/2,-size/2,size,size);g.restore();
     }
     const guard=game.slot===4||!game.guard?0:z,foot=game.motion==='kick'?q:0;
-    const left=game.motion==='left'?q:0,right=game.motion==='right'?q:0;
+    const left=game.motion==='left'?q:0,right=game.motion==='right'?q:0,thrusting=game.motion==='thrust'?jab:0;
     if(game.slot===4){
      const draw=game.drawPower;
      paint('fist',-.24,.98,.44,true);
