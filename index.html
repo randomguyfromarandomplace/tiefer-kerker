@@ -73,7 +73,50 @@ input{width:85px;accent-color:var(--gold)}
 #lockmsg{top:12%;right:4%;font:11px Menlo,monospace;color:#ffe4ad}
 @media(max-width:850px){#belt span{width:44px;height:39px}#abilities{display:none}#hint{bottom:21%}#radio{bottom:29%}#score{display:none}}
 @media(pointer:coarse){#belt{bottom:6px;pointer-events:auto}#touch{bottom:54px}#ammo,#clarity{bottom:186px}#hint{bottom:38%}#radio{bottom:48%}}
-</style></head><body><canvas id="game" aria-label="Tiefer Kerker – Spielansicht"></canvas><canvas id="fx"></canvas><div id="hud" hidden><div id="abilities"><span id="pulse"></span><span id="dash"></span></div><div id="belt"></div><div id="lockmsg"></div><div id="ammo"></div><div id="score"></div><div id="radio"></div><div id="boss"></div><div id="hit"></div><div id="goal"></div><div id="chapter"></div><div id="clarity"><i></i></div><div id="inventory"></div><div id="cross">·</div><div id="hint"></div></div><div id="overlay"><svg id="art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+#guide{position:fixed;right:3vw;bottom:7vh;width:min(48vw,79vh);pointer-events:none;filter:drop-shadow(0 10px 24px #05131b99)}
+#guide svg{display:block;width:100%;overflow:visible}
+#spark{transform-origin:1850px 365px;animation:twinkle 2.7s ease-in-out infinite alternate}
+@keyframes twinkle{to{transform:rotate(15deg) scale(1.13);filter:drop-shadow(0 0 24px #ffae46)}}
+@media(max-width:900px){#guide{position:absolute;width:25vw;top:0;right:-3vw;bottom:auto}#panel h1{font-size:min(14vw,12vh)}#eyebrow{max-width:65%}}
+@media(prefers-reduced-motion:reduce){#spark{animation:none}}
+#panel{width:min(475px,87vw)}
+#enrol,#profile,#record,#bindInfo,#voicePanel{width:min(362px,100%)}
+#enrol label,#voicePanel label,#profile,#record,#minerTag,#voiceHead{font:600 11px/1.5 Menlo,monospace;text-transform:uppercase;letter-spacing:.11em}
+#entry{display:flex;align-items:center;margin-top:8px;padding:8px 10px;gap:12px;background:#0b1c22ed;border:1px solid #718481;border-radius:4px}
+#entry:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #ff98551c}
+#seal{width:37px;height:37px;display:grid;place-items:center;flex:none;border:1px solid var(--gold);border-radius:50%;font:700 14px Menlo;color:var(--gold)}
+#minerName{width:100%;min-width:0;background:none;color:white;border:0;outline:0;user-select:text;touch-action:auto;font:500 19px system-ui}
+#minerName::placeholder{color:#8faaa9}
+#nameHint,#voiceNote{font:12px/1.5 system-ui;color:#b1c6c3;margin:7px 0 13px}
+#enlist,#primary,#secondary{width:min(362px,100%)}
+#enlist{padding:16px 19px;text-align:left;background:var(--gold);color:var(--ink);font-size:13px;clip-path:polygon(0 0,100% 0,100% 75%,96% 100%,0 100%)}
+#enlist:after{content:'⟶';float:right}
+#enlist:hover{background:#ffbc77}
+#profile{display:flex;align-items:center;justify-content:space-between;color:var(--mint);border-block:1px solid #bfdcd343;padding:11px 0;gap:10px}
+#badge{overflow-wrap:anywhere}
+#changeName,#home,#listen{font-size:10px;color:var(--gold);padding:6px 0}
+#home{margin-top:12px}
+#record{margin:12px 0;color:#d9e3da;letter-spacing:.04em}
+#bindInfo{color:#ffcca0;font-size:14px;line-height:1.55;margin-bottom:12px}
+#voicePanel{margin:16px 0 4px}
+#voiceHead{display:flex;align-items:center;gap:14px}
+#narrator{color:#c3e7df;background:#0e2026;border:1px solid #416366;min-width:0;flex:1;padding:8px;font-size:13px;border-radius:4px}
+#listen{flex:none}
+#voicePanel label{display:flex;align-items:center;gap:15px;color:#bcd3ca}
+#voiceLevel{width:130px}
+#voiceNote{margin:5px 0}
+#extra{width:min(420px,100%);margin-top:12px}
+#extra summary{cursor:pointer;color:#bcd3ca;font-size:13px}
+#extra[open]{padding-bottom:18px}
+#minerTag{top:calc(5% + 50px);left:4%;font-size:10px;color:#a8d7ce}
+#voiceHead button:disabled{opacity:.52}
+#overlay{padding-block:3.5vh}
+#panel h1{font-size:min(11.7vh,12.4vw);margin:2.8vh 0}
+#subtitle{margin-bottom:2vh}
+.small{margin:1vh 0}
+@media(max-width:700px){#panel h1{font-size:min(16vw,11vh)}#score{display:none}#minerTag{display:none}}
+@media(max-height:650px){#panel h1{font-size:10vh}#subtitle{font-size:15px}}
+</style></head><body><canvas id="game" aria-label="Tiefer Kerker – Spielansicht"></canvas><canvas id="fx"></canvas><div id="hud" hidden><div id="abilities"><span id="pulse"></span><span id="dash"></span></div><div id="belt"></div><div id="lockmsg"></div><div id="minerTag"></div><div id="ammo"></div><div id="score"></div><div id="radio"></div><div id="boss"></div><div id="hit"></div><div id="goal"></div><div id="chapter"></div><div id="clarity"><i></i></div><div id="inventory"></div><div id="cross">·</div><div id="hint"></div></div><div id="overlay"><svg id="art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08161e"/><stop offset=".48" stop-color="#32616a"/><stop offset=".8" stop-color="#fb895b"/><stop offset="1" stop-color="#352634"/></linearGradient>
  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe4a3"/><stop offset=".6" stop-color="#ff8447"/><stop offset="1" stop-color="#ef3e20"/></linearGradient>
@@ -111,7 +154,34 @@ input{width:85px;accent-color:var(--gold)}
 </g>
 <path d="M0 0H1440V900H0Z" fill="url(#shade)"/>
 <path d="M0 0H1440V900H0Z" opacity=".11" filter="url(#grain)"/>
-</svg><div id="panel"><div id="eyebrow">SCHACHT 17　 /　 NACHTSCHICHT</div><h1 id="title">TIEFER<br>KERKER</h1><p id="subtitle"></p><button id="variant">Originalgeschichte</button><button id="primary">Spielen</button><button id="secondary" hidden>Fortsetzen</button><div class="small"><button id="sound" aria-label="Ton umschalten">Ton an</button><button id="full">Vollbild</button></div><div id="mix"><label>Maus<input id="sens" type="range" min="20" max="240" value="100"></label><label>Musik<input id="music" type="range" min="0" max="100" value="42"></label></div><div id="storycredit">Geschichte von Romeo Madjidi</div><div id="controls">WASD  Gehen　 Maus  Blick　 E  Benutzen<br>Shift  Rennen　 Leertaste  Abwehr　 Esc  Pause</div></div></div><div id="touch" hidden><div><button data-key="w">↑</button><div><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div></div><div><button data-key="q">Q</button><button data-key="f">◎</button><button data-key="r">R</button><button data-key="e">E</button><button data-key="g">G</button><button data-key=" ">↥</button><button data-key="escape">Ⅱ</button></div></div><script>(function(root){'use strict';
+</svg><div id="panel"><div id="guide"><svg viewBox="0 0 2100 1360" role="img" aria-label="B. L., der Schachtzauberer">
+<defs><linearGradient id="robe" x2=".3" y2="1"><stop stop-color="#418d94"/><stop offset="1" stop-color="#113042"/></linearGradient><radialGradient id="magic"><stop stop-color="#ffef93" stop-opacity=".85"/><stop offset="1" stop-color="#ffa943" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="695" cy="1270" rx="612" ry="68" fill="#030e17" opacity=".6"/>
+<g stroke="#ffdfa1" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="url(#robe)">
+<path d="M550 1015Q550 1050 430 1075C45 1160 170 1280 365 1252Q412 1242 452 1220Q500 1259 590 1260Q634 1160 655 1014ZM705 1015L655 1260C720 1304 810 1180 910 1240Q1080 1334 1167 1258C1196 1171 982 1230 930 1163L875 1015Z" fill="#152938"/>
+<path d="M342 653L241 459Q186 392 161 451L204 494Q112 490 109 535L190 545Q80 564 99 601L186 580Q100 653 148 651L202 612Q155 698 224 656Q250 596 342 693M1235 759Q1475 486 1668 592Q1718 660 1587 623Q1677 699 1561 675Q1556 733 1510 695L1510 654Q1497 744 1455 695L1471 661Q1391 760 1418 644Q1379 665 1360 739L1260 812" fill="#efb77d"/>
+<path d="M1651 582L1854 374" stroke-width="22"/>
+<g id="spark"><circle cx="1850" cy="365" r="220" stroke="none" fill="url(#magic)"/><path d="M1673 308L1831 333L1929 253L1900 370L2025 415L1880 401L1903 502L1834 390L1669 422L1809 362Z" fill="#fff5a9"/></g>
+<path d="M596 604Q482 241 899 323Q1141 360 1120 652Z" fill="#e1a571"/>
+<path d="M664 387L757 29Q1112 310 1073 426Q770 263 664 387Z"/>
+<path d="M691 326Q793 260 1056 351L1073 426Q770 263 664 387Z" fill="#d48643"/>
+<g fill="#fff6d8" stroke="#382932"><ellipse cx="740" cy="431" rx="36" ry="24"/><ellipse cx="933" cy="456" rx="49" ry="31"/><path d="M638 540Q700 591 815 483Q848 568 1007 537Q963 582 818 540Q713 587 638 540Z"/></g>
+<path d="M738 430h5m190 28h6" stroke="#172831" stroke-width="20"/>
+<path d="M302 671Q312 555 760 597Q1194 620 1258 738Q1362 1051 747 1031Q242 1062 302 671Z"/>
+<path d="M764 602Q728 914 716 1027" fill="none"/>
+<g fill="#ffbb64"><circle cx="800" cy="703" r="12"/><circle cx="800" cy="754" r="12"/><circle cx="800" cy="812" r="12"/><circle cx="797" cy="855" r="12"/><circle cx="790" cy="903" r="12"/></g>
+<text x="365" y="748" font-size="65" font-family="serif" fill="#ffe5ab" stroke="none">B. L.</text></g></svg></div><div id="eyebrow">SCHACHT 17　 /　 NACHTSCHICHT</div><h1 id="title">TIEFER<br>KERKER</h1><p id="subtitle"></p><form id="enrol">
+ <label for="minerName">Name für das Schichtbuch</label>
+ <div id="entry"><span id="seal">17</span><input id="minerName" name="name" required maxlength="22" placeholder="Dein Name" autocomplete="off" spellcheck="false" aria-describedby="nameHint"></div>
+ <div id="nameHint" role="status">Ein Spitzname genügt. Dein Fortschritt bleibt in diesem Browser.</div>
+ <button id="enlist" type="submit">Schicht antreten</button>
+</form>
+<div id="profile" hidden><span id="badge"></span><button id="changeName">Wechseln</button></div>
+<div id="record" hidden></div>
+<div id="bindInfo" role="status" hidden></div><button id="variant">Originalgeschichte</button><button id="primary">Spielen</button><button id="secondary" hidden>Fortsetzen</button><button id="home" hidden>Zum Hauptmenü</button>
+<div id="voicePanel"><div id="voiceHead"><select id="narrator" aria-label="Erzähler"></select><button id="listen" type="button">▷ Hörprobe</button></div>
+<p id="voiceNote"></p><label>Stimme<input type="range" min="0" max="100" value="76" id="voiceLevel"></label></div>
+<div class="small"><button id="sound" aria-label="Ton umschalten">Ton an</button><button id="full">Vollbild</button></div><details id="extra"><summary>Steuerung & Einstellungen</summary><div id="mix"><label>Maus<input id="sens" type="range" min="20" max="240" value="100"></label><label>Musik<input id="music" type="range" min="0" max="100" value="42"></label></div><div id="controls">WASD  Gehen　 Maus  Blick　 E  Benutzen<br>Shift  Rennen　 Leertaste  Abwehr　 Esc  Pause</div></details><div id="storycredit">Geschichte von Romeo Madjidi</div></div></div><div id="touch" hidden><div><button data-key="w">↑</button><div><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div></div><div><button data-key="q">Q</button><button data-key="f">◎</button><button data-key="r">R</button><button data-key="e">E</button><button data-key="g">G</button><button data-key=" ">↥</button><button data-key="escape">Ⅱ</button></div></div><script>(function(root){'use strict';
 // Hand-authored room and passage layouts. Coordinates are cell centers.
 const rect=(x,y,w,h)=>[x,y,w,h];
 const item=(id,x,y)=>({id,x:x+.5,y:y+.5});
@@ -194,7 +264,7 @@ class Game{constructor(levels,emit=()=>{}){this.levels=levels;this.emit=emit;thi
  set reserve(value){if(this.bag[this.slot])this.bag[this.slot].stock=value}
  equip(slot){
   if(slot!==-1&&!this.bag[slot])return false;
-  this.reloadTime=0;this.aim=false;this.zoom=0;this.trigger=false;this.cool=.16;
+  this.reloadTime=0;this.aim=false;this.zoom=0;this.trigger=false;this.cool=slot===1?Math.max(0,this.cool||0):.16;
   this.slot=slot;this.switchTime=.29;this.emit('switch',this.spec.name);return true;
  }
  cycle(step=1){
@@ -409,6 +479,12 @@ class Game{constructor(levels,emit=()=>{}){this.levels=levels;this.emit=emit;thi
   if(this.dead||this.won||this.reloadTime||this.rounds>=this.spec.cap||!this.reserve)return;
   this.reloadTime=1.28;this.aim=false;this.emit('reload');
  }
+ pressFire(){
+  if(this.trigger||this.dead||this.won||this.slot<0)return;
+  this.trigger=true;
+  this.shoot();
+ }
+ releaseFire(){this.trigger=false}
  shoot(){
   if(this.slot<0||this.dead||this.won||this.cool>0||this.reloadTime>0)return;
   if(!this.rounds){if(this.reserve)this.reload();else this.emit('empty');return}
@@ -1244,10 +1320,128 @@ class TKRenderer {
 
 <script>(function(){'use strict';
 const $=id=>document.getElementById(id),canvas=$('game'),sound=new TKSound(),renderer=new TKRenderer(canvas),keys=new Set();let mode='menu',last=performance.now(),hintUntil=0,hintText='',fade=0,endedAt=0,lookDrag=null;
-const checkpoint='tk17-ascent-v1';
-const saved=()=>{try{const d=JSON.parse(localStorage.getItem(checkpoint));if(d&&Number.isInteger(d.i)&&d.i>=0&&d.i<7&&Array.isArray(d.entry?.bag)&&d.entry.bag.length===3)return d}catch{}return null};
-const save=i=>{try{localStorage.setItem(checkpoint,JSON.stringify({i,entry:game.entry,arcade:game.arcade,tapes:game.tapes}))}catch{}};
-const clear=()=>{try{localStorage.removeItem(checkpoint)}catch{}};
+let miner='',elapsed=0,falls=0,found=0,legacy=false;
+const originalKey='tk17-ascent-v1';
+const cleanName=s=>String(s||'').normalize('NFC').replace(/[\p{C}]/gu,'').trim().replace(/\s+/gu,' ').slice(0,22);
+const identity=()=>miner.toLocaleLowerCase('de');
+const checkpoint=()=> 'tk17-profile-v2:'+identity()+':'+(game.arcade?'night':'story');
+const clock=seconds=>String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+const personalize=line=>line.replace(/\bEli\b/g,()=>miner);
+const chapterLine=i=>(i===0?'Glück auf, '+miner+'. Hier ist B. L., dein Schachtzauberer. ':'')+personalize((game.arcade?chapters:story)[i]);
+const decode=key=>{
+ try{
+  const d=JSON.parse(localStorage.getItem(key));
+  if(d&&Number.isInteger(d.i)&&d.i>=0&&d.i<7&&Array.isArray(d.entry?.bag)&&d.entry.bag.length===3&&!!d.arcade===game.arcade)return d;
+ }catch{}
+ return null;
+};
+function saved(){
+ legacy=false;
+ if(!miner)return null;
+ const d=decode(checkpoint());if(d)return d;
+ const old=decode(originalKey);
+ if(old)legacy=true;
+ return old;
+}
+function save(i){
+ if(!miner)return;
+ try{localStorage.setItem(checkpoint(),JSON.stringify({i,entry:game.entry,arcade:game.arcade,tapes:game.tapes,elapsed,falls,found}))}catch{}
+}
+function clear(){
+ if(!miner)return;
+ try{localStorage.removeItem(checkpoint())}catch{}
+}
+function setProfile(){
+ if(pending)return;
+ miner=cleanName($('minerName').value);
+ if(!/[\p{L}\p{N}]/u.test(miner)){
+  miner='';$('nameHint').textContent='Gib mindestens einen Buchstaben oder eine Zahl ein.';$('minerName').focus();return;
+ }
+ writeSetting('last',miner);$('minerName').value=miner;
+ $('badge').textContent='№ 17  /  '+miner;
+ $('minerTag').textContent=miner;
+ menu('menu');
+}
+function promptName(){
+ if(pending)return;
+ miner='';menu('menu');$('minerName').focus();$('minerName').select();
+}
+function scorecard(){
+ if(!miner)return;
+ const key='best:'+checkpoint();
+ const best=Number(readSetting(key));
+ let result='';
+ if(mode==='win'){
+  if(!best||elapsed<best){writeSetting(key,elapsed);result=' · Bestzeit'}
+  $('record').textContent=miner+' · '+clock(elapsed)+result+' · '+[1,2,4].filter(b=>game.tapes&b).length+' von 3 Funden · '+falls+' Stürze';
+ }else if(mode==='menu')$('record').textContent=best?'Deine Bestzeit  '+clock(best):'';
+ else $('record').textContent='Schicht '+(game.index+1)+' / 7  ·  '+clock(elapsed)+'  ·  '+falls+' Stürze';
+ $('record').hidden=!$('record').textContent;
+}
+
+const synth=window.speechSynthesis;
+let lineNow=null,voiceWait=null,voiceTimer=0,localVoices=[];
+function voiceRank(v){
+ const label=v.name.toLowerCase();
+ const k=['reed','stefan','markus','martin','daniel','yannick','jonas','conrad','hans','thomas','paul','andreas','michael','klaus','rocko','eddy','grandpa','viktor','maximilian','florian','ralf','male '].findIndex(x=>label.includes(x)&&!label.includes('female'));
+ return k<0?100:k;
+}
+function loadVoices(){
+ const select=$('narrator');
+ const preference=readSetting('voice')||select.value||'auto';
+ localVoices=(synth?.getVoices?.()||[]).filter(v=>v.localService&&/^de([-_]|$)/i.test(v.lang)).sort((a,b)=>voiceRank(a)-voiceRank(b));
+ select.replaceChildren();
+ function add(id,title){
+  const option=document.createElement('option');option.value=id;option.textContent=title;select.append(option);
+ }
+ const first=localVoices.find(v=>voiceRank(v)<100);
+ add('auto',first?'Erzähler · '+first.name.split(' (')[0]:'Erzähler · automatisch');
+ for(const v of localVoices)add(v.voiceURI,v.name+' · '+v.lang);
+ add('off','Nur Untertitel');
+ select.value=preference==='off'||localVoices.some(v=>v.voiceURI===preference)?preference:'auto';
+ if(!localVoices.length&&preference!=='off')select.value='auto';
+ $('voiceNote').textContent=first?'Lokale Stimme · Deutsch':localVoices.length?'Keine bekannte Männerstimme. Wähle eine lokale Stimme oder nutze Untertitel.':'Keine lokale deutsche Stimme verfügbar. Untertitel bleiben aktiv.';
+ if(voiceWait&&localVoices.length){const line=voiceWait;voiceWait=null;narrate(line)}
+}
+function duck(on){
+ if(sound.ctx&&sound.active)sound.music.gain.setTargetAtTime((sound.volume??.42)*(on?.29:1),sound.ctx.currentTime,.14);
+}
+function stopVoice(){
+ voiceWait=null;clearTimeout(voiceTimer);
+ if(lineNow){lineNow=null;synth?.cancel?.()}
+ duck(false);
+}
+function narrate(line){
+ stopVoice();
+ if(!line||sound.muted||$('narrator').value==='off'||!synth||!window.SpeechSynthesisUtterance)return;
+ const choice=$('narrator').value;
+ const voice=choice==='auto'?localVoices.find(v=>voiceRank(v)<100):localVoices.find(v=>v.voiceURI===choice);
+ if(!voice){
+  if(!localVoices.length){voiceWait=line;voiceTimer=setTimeout(()=>{voiceWait=null},3200)}
+  return;
+ }
+ const speech=new window.SpeechSynthesisUtterance(line.replace(/·/g,'. ').replace('22:14','Zweiundzwanzig Uhr vierzehn'));
+ speech.lang=voice.lang;speech.voice=voice;speech.rate=.93;speech.pitch=.84;
+ speech.volume=Number($('voiceLevel').value)/100;
+ speech.onstart=()=>{if(lineNow===speech)duck(true)};
+ speech.onend=speech.onerror=()=>{if(lineNow===speech){lineNow=null;duck(false)}};
+ lineNow=speech;
+ try{synth.speak(speech)}catch{stopVoice()}
+}
+function readSetting(k){try{return localStorage.getItem('tk17-'+k)}catch{return null}}
+function writeSetting(k,v){try{localStorage.setItem('tk17-'+k,v)}catch{}}
+$('voiceLevel').value=readSetting('level')??76;
+$('voiceLevel').oninput=()=>writeSetting('level',$('voiceLevel').value);
+$('narrator').onchange=()=>{stopVoice();writeSetting('voice',$('narrator').value)};
+loadVoices();synth?.addEventListener?.('voiceschanged',loadVoices);
+$('listen').onclick=()=>{
+ if(sound.muted){$('voiceNote').textContent='Ton ist aus. Schalte ihn für die Hörprobe ein.';return}
+ loadVoices();
+ narrate('Glück auf, '+(miner||cleanName($('minerName').value)||'Kumpel')+'. Hier spricht B. L., dein Schachtzauberer. Schacht siebzehn. Hörst du mich?');
+};
+
+
+
 const showHint=(s,seconds=2.2)=>{hintText=s;hintUntil=performance.now()+seconds*1000};
 const story=[
  'Die Erzadern verschwimmen. Ich muss an die frische Luft. Der Rückweg ist verschüttet.',
@@ -1278,9 +1472,15 @@ const endings=[
  'Du lässt das Klopfen verklingen. Im ersten Morgenlicht wartet Mara. Ihr geht schweigend nach Hause. Hinter euch hält der Förderkorb zum letzten Mal.'
 ];
 let radioUntil=0;
-function radio(line){$('radio').textContent=line;radioUntil=game.time+6.6}
+function radio(line){
+ line=personalize(line);
+ $('radio').textContent=line;radioUntil=game.time+Math.max(6.6,line.length/12);
+ narrate(line);
+}
 function notify(type,arg){ 
- if(type==='switch'||type==='pickupKit')showHint(arg,1.05);
+ if(type==='fall')falls++;
+ if(type==='switch'&&arg==='Minigun')showHint('Minigun · Linke Maustaste für Dauerfeuer halten',2.4);
+ if((type==='switch'&&arg!=='Minigun')||type==='pickupKit')showHint(arg,1.05);
  if(type==='drop')showHint(arg+' abgelegt',1);
  if(type==='heal')showHint('Atemsalz benutzt',1);
  if(type==='fall')showHint('Zurück am letzten Absatz · Im Laufen springen',2);
@@ -1294,24 +1494,71 @@ function notify(type,arg){
  if(type==='boss')showHint('Besiege den Wächter.');
  if(type==='supply')showHint('+12 Munition · Klarheit erholt');
  if(type==='tape'){radio((game.arcade?reels:notes)[arg]);save(game.index)}
-sound.event(type,arg);if(type==='chapter'){fade=1;hintUntil=0;refresh();if(mode==='play'){save(arg);radio((game.arcade?chapters:story)[arg])}}if(type==='pickup'){refresh();showHint(arg==='hatch'?'Eine versteckte Luke ist eingezeichnet.':TK.names[arg])}if(type==='locked')showHint(TK.names[arg]+' fehlt');if(type==='open')showHint('Der Weg ist frei.',1.4);if(type==='dead'){endedAt=performance.now();mode='dead';sound.setActive(false);unlock();setTimeout(()=>{if(mode==='dead')menu('dead')},700)}if(type==='win'){game.aim=false;game.trigger=false;endedAt=performance.now();mode='win';$('hud').hidden=true;$('touch').hidden=true;sound.setActive(false);clear();unlock();setTimeout(()=>{if(mode==='win')menu('win')},4800)}}
+sound.event(type,arg);if(type==='chapter'){fade=1;hintUntil=0;refresh();if(mode==='play'){save(arg);radio(chapterLine(arg))}}if(type==='pickup'){refresh();showHint(arg==='hatch'?'Eine versteckte Luke ist eingezeichnet.':TK.names[arg])}if(type==='locked')showHint(TK.names[arg]+' fehlt');if(type==='open')showHint('Der Weg ist frei.',1.4);if(type==='dead'){stopVoice();save(game.index);endedAt=performance.now();mode='dead';sound.setActive(false);unlock();setTimeout(()=>{if(mode==='dead')menu('dead')},700)}if(type==='win'){narrate('Du hast es geschafft, '+miner+'. Da draußen wird es schon hell.');game.aim=false;game.trigger=false;endedAt=performance.now();mode='win';$('hud').hidden=true;$('touch').hidden=true;sound.setActive(false);clear();unlock();setTimeout(()=>{if(mode==='win')menu('win')},4800)}}
 // Constructor emits before the game binding is initialized; attach listener afterwards.
 const game=new TK.Game(TKLevels);game.emit=notify;
 function refresh(){$('chapter').textContent=String(game.index+1).padStart(2,'0')+'　/　'+game.level.data.name;$('inventory').replaceChildren();for(const id of game.player.inventory.items){const img=document.createElement('span');img.textContent=TK.names[id];$('inventory').append(img)}}
-function unlock(){if(document.pointerLockElement===canvas)document.exitPointerLock();keys.clear();game.trigger=false;lookDrag=null}
-function lock(){
- if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches)return;
- if(document.pointerLockElement===canvas)return;
- dragOnly=false;
- clearTimeout(bindTimer);
- bindTimer=setTimeout(()=>{if(mode==='play'&&!document.pointerLockElement)fallback()},1050);
- try{
-  if(!canvas.requestPointerLock)return fallback();
-  const promise=canvas.requestPointerLock();
-  promise?.catch?.(fallback);
- }catch{fallback()}
+// Desktop play is a transaction. No simulation or checkpoint change until the browser owns the pointer.
+let pending=null,bindTimer=0,touchOnly=false;
+function unlock(){
+ clearTimeout(bindTimer);pending=null;
+ keys.clear();game.releaseFire();game.aim=false;lookDrag=null;
+ if(document.pointerLockElement===canvas)document.exitPointerLock();
 }
-function play(i,reset=true){document.activeElement?.blur?.();mode='play';lock();sound.start();sound.setActive(true);if(reset)game.start(i);else sound.setChapter(game.index);save(game.index);$('overlay').hidden=true;$('hud').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches;refresh();keys.clear();last=performance.now()}
+function bindError(ticket){
+ if(!ticket||pending!==ticket)return;
+ if(document.pointerLockElement===canvas){acceptLock(ticket);return}
+ clearTimeout(bindTimer);pending=null;
+ $('bindInfo').hidden=false;
+ $('bindInfo').textContent='Maus noch frei. Öffne die HTML-Datei direkt in Chrome oder Edge, erlaube die Maussteuerung und klicke erneut. Nach Esc kurz warten.';
+ $('primary').disabled=false;
+}
+function acceptLock(ticket){
+ if(!ticket||pending!==ticket||(!touchOnly&&document.pointerLockElement!==canvas))return;
+ pending=null;clearTimeout(bindTimer);$('bindInfo').hidden=true;
+ $('primary').disabled=false;document.activeElement?.blur?.();stopVoice();
+ ticket.prepare?.();
+ mode='play';sound.setActive(true);
+ if(ticket.reset)game.start(ticket.index);else sound.setChapter(game.index);
+ save(game.index);
+ $('overlay').hidden=true;$('hud').hidden=false;$('touch').hidden=!touchOnly;
+ refresh();keys.clear();last=performance.now();
+}
+function play(index,reset=true,prepare){
+ if(!miner||pending)return;
+ touchOnly=matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches;
+ const ticket=pending={index,reset,prepare};
+ $('bindInfo').textContent='Maus wird gebunden …';$('bindInfo').hidden=false;
+ $('primary').disabled=true;
+ try{sound.start()}catch{}
+ if(touchOnly||document.pointerLockElement===canvas)return acceptLock(ticket);
+ if(!canvas.requestPointerLock)return bindError(ticket);
+ bindTimer=setTimeout(()=>bindError(ticket),4500);
+ try{
+  const request=canvas.requestPointerLock();
+  request?.then?.(()=>{if(document.pointerLockElement===canvas)acceptLock(ticket)},()=>bindError(ticket));
+ }catch{bindError(ticket)}
+}
+document.addEventListener('pointerlockchange',()=>{
+ if(document.pointerLockElement===canvas){
+  if(pending)acceptLock(pending);else if(mode!=='play')unlock();
+ }else if(!touchOnly&&mode==='play')menu('pause');
+});
+document.addEventListener('pointerlockerror',()=>bindError(pending));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function landscape(){
  let seed=11961;
  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -1331,25 +1578,40 @@ function landscape(){
  ridge(555,'#213d47',.55,false);ridge(660,'#0c1a21',1.33,true);
 }
 landscape();
-function menu(which){mode=which;$('art').hidden=which!=='menu'&&which!=='win';
- $('controls').innerHTML=matchMedia('(pointer:coarse)').matches?'Wischen · Blick　◎ · Schuss　↥ · Sprung　G · Ablegen　E · Nehmen':'WASD · Gehen　 Leertaste · Springen　 Shift · Spurt　 Q · Echo<br>Links · Schießen　 Rechts · Zielen　 R · Nachladen　 V · Abwehr<br>1–3 / Rad · Wechseln　 E · Nehmen　 G · Ablegen　 4 · Atemsalz<br>X · Atemsalz ablegen　 Esc · Pause　 L · Maus binden';
+function menu(which){mode=which;$('guide').hidden=which!=='menu'&&which!=='win';$('art').hidden=which!=='menu'&&which!=='win';
+ if(which!=='win')stopVoice();
+ $('bindInfo').hidden=true;$('primary').disabled=false;
+ $('enrol').hidden=!!miner;$('profile').hidden=!miner;
+ $('changeName').hidden=which!=='menu';
+ $('record').hidden=true;$('extra').open=false;
+ $('home').hidden=which==='menu';
+ $('home').onclick=()=>{if(pending)return;if(which!=='win')save(game.index);menu('menu')};
+ $('primary').hidden=!miner;
+ $('storycredit').textContent=which==='win'?'Bergmann · '+miner+'　/　Geschichte · Romeo Madjidi':'Geschichte von Romeo Madjidi';
+ $('controls').innerHTML=matchMedia('(pointer:coarse)').matches?'Wischen · Blick　◎ · Schuss　↥ · Sprung　G · Ablegen　E · Nehmen':'WASD · Gehen　 Leertaste · Springen　 Shift · Spurt　 Q · Echo<br>Links halten · Minigun　 Rechts · Zielen　 R · Nachladen　 V · Abwehr<br>1–3 / Rad · Wechseln　 E · Nehmen　 G · Ablegen　 4 · Atemsalz<br>X · Atemsalz ablegen　 Esc · Pause　 Esc gibt Maus frei';
  game.aim=false;game.velX=game.velY=0;unlock();sound.setActive(false);
  $('overlay').hidden=false;$('hud').hidden=true;$('touch').hidden=true;
  const primary=$('primary'),secondary=$('secondary'),variant=$('variant');
- secondary.hidden=true;variant.hidden=which==='pause'||which==='dead';
+ secondary.hidden=true;variant.hidden=!miner||which!=='menu';
  $('controls').hidden=which==='win';
  $('eyebrow').textContent=which==='win'?'DIE OBERFLÄCHE':which==='dead'?'DIE DUNKELHEIT':which==='pause'?'PAUSE':'SCHACHT 17　 /　 AUFSTIEG';
  $('title').innerHTML=which==='win'?'AM<br>LICHT':which==='dead'?'VERLOREN':which==='pause'?'PAUSE':'TIEFER<br><em>KERKER</em>';
+ if(!miner){
+  $('eyebrow').textContent='SCHACHT 17　 /　 SCHICHTBUCH';
+  $('subtitle').textContent='Ich bin B. L., der Schachtzauberer. Wie soll ich dich nennen?';
+  return;
+ }
  const caption=()=>{
   variant.textContent=game.arcade?'Fiebertraum':'Originalgeschichte';
   $('subtitle').textContent=which==='win'?(game.arcade?endings[+(game.tapes===7)]:'Ein Atemzug. Das Flimmern lässt nach. Auf der Wiese über dem Schacht regt sich ein einziger Wurm.'):
-   which==='dead'?'Versuche es erneut. Das Echo lähmt die Erscheinungen für einen Moment.':
-   which==='pause'?(game.arcade?chapters:story)[game.index]:
+   which==='dead'?miner+', versuche es erneut. Das Echo lähmt die Erscheinungen für einen Moment.':
+   which==='pause'?personalize((game.arcade?chapters:story)[game.index]):
    game.arcade?'Zusatzmodus mit Gegnern in allen sieben Schichten, Rätseln und Endkampf.':
-   'Die Sicht trübt sich. Hinter dir stürzt der Gang ein. Sieben Schichten trennen dich vom Tageslicht.';
+   'Glück auf, '+miner+'. Der Rückweg ist verschüttet. Über dir liegen sieben Schichten bis zum Tageslicht.';
  };
- caption();variant.onclick=()=>{game.arcade=!game.arcade;caption()};
- const restart=()=>{game.unpack(game.entry);play(game.index)};
+ caption();scorecard();
+ variant.onclick=()=>{if(!pending){game.arcade=!game.arcade;menu('menu')}};
+ const restart=()=>play(game.index,true,()=>game.unpack(game.entry));
  if(which==='pause'){
   primary.textContent='Fortsetzen';primary.onclick=()=>play(game.index,false);
   secondary.hidden=false;secondary.textContent='Kapitel neu';secondary.onclick=restart;
@@ -1357,15 +1619,21 @@ function menu(which){mode=which;$('art').hidden=which!=='menu'&&which!=='win';
   primary.textContent='Erneut versuchen';primary.onclick=restart;
  }else{
   primary.textContent=which==='win'?'Erneut spielen':'Spiel starten';
-  primary.onclick=()=>{game.tapes=0;game.resetGear();play(0)};
+  primary.onclick=()=>play(0,true,()=>{game.tapes=0;elapsed=falls=found=0;game.resetGear()});
   const d=saved();
   if(which==='menu'&&d){
-   secondary.hidden=false;secondary.textContent='Weiter · '+(d.arcade?'Fiebertraum':'Story')+' '+(d.i+1);
-   secondary.onclick=()=>{game.arcade=d.arcade;game.tapes=d.tapes;game.unpack(d.entry);play(d.i)};
+   secondary.hidden=false;secondary.textContent=(legacy?'Alten Stand übernehmen':'Fortsetzen')+' · '+(d.i+1)+'/7';
+   secondary.onclick=()=>play(d.i,true,()=>{
+    game.arcade=d.arcade;game.tapes=d.tapes||0;game.unpack(d.entry);elapsed=d.elapsed||0;falls=d.falls||0;
+    found=d.found||0;
+   });
   }
  }
 }
-$('sound').onclick=()=>{$('sound').textContent=sound.mute()?'Ton aus':'Ton an'};$('full').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()?.catch?.(()=>{})}catch{}};
+$('minerName').value=readSetting('last')||'';
+$('enrol').onsubmit=e=>{e.preventDefault();setProfile()};
+$('changeName').onclick=promptName;
+$('sound').onclick=()=>{$('sound').textContent=sound.mute()?'Ton aus':'Ton an';if(sound.muted)stopVoice()};$('full').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()?.catch?.(()=>{})}catch{}};
 function keyDown(key,repeat=false){
  if(key==='escape'&&mode==='play'){menu('pause');return}
  if(mode!=='play')return;
@@ -1373,14 +1641,14 @@ function keyDown(key,repeat=false){
  if(key==='q')game.scan();
  if(key==='shift')dodge();
  if(key==='r')game.reload();
- if(key==='f'){game.trigger=true;game.shoot()}
+ if(key==='f'){game.pressFire()}
  if(key==='e')game.interact();
  if(key===' ')game.jump();
  if(key==='v')game.attack();
  if(key==='g')game.discard();
  if(key==='x')game.discard(true);
  if(key==='4')game.drink();
- if(key==='l')lock();
+
  if(/^[123]$/.test(key)&&!game.equip(Number(key)-1))showHint('Diesen Platz kannst du mit einem Fund belegen.',1.4);
 }
 let lastWheel=-500;
@@ -1391,8 +1659,8 @@ canvas.addEventListener('wheel',e=>{
   game.cycle(Math.sign(e.deltaY));lastWheel=performance.now();
  }
 },{passive:false});
-window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright','escape','tab'].includes(k)&&mode==='play'&&k!=='tab')e.preventDefault();keyDown(k,e.repeat)});window.addEventListener('keyup',e=>{keys.delete(e.key.toLowerCase());if(e.key.toLowerCase()==='f')game.trigger=false});window.addEventListener('blur',()=>{keys.clear();if(mode==='play')menu('pause')});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')menu('pause')});
-let sensitivity=1,dragOnly=false,locked=false;let bindTimer=0;
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright','escape','tab'].includes(k)&&mode==='play'&&k!=='tab')e.preventDefault();keyDown(k,e.repeat)});window.addEventListener('keyup',e=>{keys.delete(e.key.toLowerCase());if(e.key.toLowerCase()==='f')game.releaseFire()});window.addEventListener('blur',()=>{keys.clear();if(mode==='play')menu('pause')});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')menu('pause')});
+let sensitivity=1;
 for(const id of ['sens','music']){
  const slider=$(id);
  const apply=()=>{
@@ -1410,27 +1678,28 @@ function look(dx,dy,scale){
 document.addEventListener('mousemove',e=>{
  if(mode==='play'&&document.pointerLockElement===canvas)look(e.movementX,e.movementY,.00225);
 });
-document.addEventListener('pointerlockchange',()=>{
- const hadLock=locked;locked=document.pointerLockElement===canvas;
- if(locked){clearTimeout(bindTimer);dragOnly=false;lookDrag=null;$('lockmsg').textContent='';if(mode!=='play')unlock()}
- else if(hadLock&&mode==='play')menu('pause');
-});
-function fallback(){
- if(!dragOnly&&mode==='play'&&document.pointerLockElement!==canvas){dragOnly=true;$('lockmsg').textContent='L · Maus binden';showHint('Browser blockiert Mausbindung · L erneut drücken oder ziehen',3)}
-}
-document.addEventListener('pointerlockerror',fallback);
+// Only a confirmed lock can steer a desktop session.
+
+
+
+
+
+
+
+
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('mousedown',e=>{
  if(mode!=='play'||document.pointerLockElement!==canvas)return;
  if(e.button===2)game.aim=true;
- if(e.button===0){game.trigger=true;game.shoot()}
+ if(e.button===0){game.pressFire()}
 });
-window.addEventListener('mouseup',e=>{if(e.button===2)game.aim=false;if(e.button===0)game.trigger=false});
+window.addEventListener('mouseup',e=>{if(e.button===2)game.aim=false;if(e.button===0)game.releaseFire()});
+window.addEventListener('pointercancel',e=>{if(e.pointerType==='mouse'){game.releaseFire();game.aim=false}});
 canvas.addEventListener('pointerdown',e=>{
- if(mode!=='play'||document.pointerLockElement===canvas)return;
+ if(mode!=='play'||!touchOnly||e.pointerType!=='touch')return;
  if(e.button===2){game.aim=true;return}
  if(e.button!==0)return;
- if(e.pointerType==='mouse'&&!dragOnly&&canvas.requestPointerLock){lock();return}
+
  lookDrag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:0};
  canvas.setPointerCapture(e.pointerId);
 });
@@ -1448,7 +1717,7 @@ window.addEventListener('pointerup',e=>{
  }
 });
 canvas.addEventListener('pointercancel',()=>{lookDrag=null;game.aim=false});
-for(const b of document.querySelectorAll('[data-key]')){b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keyDown(b.dataset.key)});for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,()=>{keys.delete(b.dataset.key);if(b.dataset.key==='f')game.trigger=false})}window.addEventListener('resize',()=>renderer.resize());
+for(const b of document.querySelectorAll('[data-key]')){b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keyDown(b.dataset.key)});for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,()=>{keys.delete(b.dataset.key);if(b.dataset.key==='f')game.releaseFire()})}window.addEventListener('resize',()=>renderer.resize());
 const down=(...k)=>k.some(x=>keys.has(x));
 function dodge(){
  const f=+down('w','arrowup')-+down('s','arrowdown'),s=+down('d')-+down('a');
@@ -1488,12 +1757,12 @@ function indicators(){
  else if(game.index===0&&game.time<24&&!game.grounded)tip='';
  return tip;
 }
-function frame(t){const dt=Math.min(.06,(t-last)/1000);last=t;const now=t/1000;if(mode==='play'){game.update(dt,{forward:+down('w','arrowup')-+down('s','arrowdown'),strafe:+down('d')-+down('a'),turn:+down('arrowright')-+down('arrowleft'),run:down('shift')});sound.update(game);
+function frame(t){const dt=Math.min(.06,(t-last)/1000);last=t;const now=t/1000;if(mode==='play'&&!touchOnly&&document.pointerLockElement!==canvas)menu('pause');if(mode==='play'){elapsed+=dt;game.update(dt,{forward:+down('w','arrowup')-+down('s','arrowdown'),strafe:+down('d')-+down('a'),turn:+down('arrowright')-+down('arrowleft'),run:down('shift')});sound.update(game);
  const haze=game.index===0?Math.max(0,1-game.time/2.7):game.fumes*.26;
  const filter=haze>0?'blur('+(haze*3.1).toFixed(1)+'px)':'none';
  if(canvas.style.filter!==filter)canvas.style.filter=filter;
  if(game.time>radioUntil)display('radio','');
- const status='<small>'+game.spec.name.toUpperCase()+'</small>'+(game.slot<0?'V · Abwehr':game.reloadTime?'NACHLADEN …':(game.rounds?'':'R　')+'<b>'+game.rounds+'</b> / '+game.reserve);
+ const status='<small>'+game.spec.name.toUpperCase()+(game.slot===1?' · HALTEN':'')+'</small>'+(game.slot<0?'V · Abwehr':game.reloadTime?'NACHLADEN …':(game.rounds?'':'R　')+'<b>'+game.rounds+'</b> / '+game.reserve);
  if($('ammo').innerHTML!==status)$('ammo').innerHTML=status;
  $('hit').textContent=game.hitTime&&game.critical?'KOPFTREFFER':'';
  $('score').textContent=(game.arcade?'BÄNDER　':'NOTIZEN　')+[1,2,4].map(b=>game.tapes&b?'◆':'◇').join(' ');
@@ -1511,6 +1780,6 @@ $('clarity').firstElementChild.style.width=game.player.clarity+'%';const target=
   g.font='italic '+Math.round(h*.033)+'px Georgia';g.textAlign='center';g.fillStyle='#ffecc5';
   g.fillText(u<.55?'Ein letzter Schritt.':'Ich kann wieder atmen.',w/2,h*.964);
  }else  if(mode!=='menu')renderer.draw(game,now,false);if(mode==='play'){renderer.drawViewModel(game);renderer.drawSonar(game)}if(mode==='play'&&fade>0){renderer.ctx.fillStyle=`rgba(0,0,0,${fade})`;renderer.ctx.fillRect(0,0,renderer.w,renderer.h)}if(mode==='dead'){renderer.ctx.fillStyle=`rgba(0,0,0,${Math.min(1,(t-endedAt)/700)})`;renderer.ctx.fillRect(0,0,renderer.w,renderer.h)}requestAnimationFrame(frame)}
-menu('menu');requestAnimationFrame(frame);
+menu('menu');$('minerName').focus();requestAnimationFrame(frame);
 })();
 </script></body></html>
