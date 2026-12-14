@@ -1202,8 +1202,8 @@ class TKRenderer {
   g.linkProgram(program);if(!g.getProgramParameter(program,g.LINK_STATUS))throw Error(g.getProgramInfoLog(program));
   g.useProgram(program);g.enable(g.DEPTH_TEST);
   this.u=id=>g.getUniformLocation(program,id);
-  // Poly Haven CC0 materials, with local noise textures for offline play.
-  ['rock_wall_10','gravelly_sand','wood_planks'].forEach((id,i)=>{
+  // Procedural textures keep the game offline and avoid external downloads.
+  [0,1,2].forEach(i=>{
     const texture=g.createTexture();
     g.uniform1i(this.u(['rockMap','groundMap','woodMap'][i]),i);
     const upload=source=>{
@@ -1219,9 +1219,6 @@ class TKRenderer {
       pixels.set([value,value,value,255],(y*256+x)*4);
     }
     upload(pixels);
-    const img=new Image();img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';
-    img.onload=()=>upload(img);
-    img.src='https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/'+id+'/'+id+'_diff_1k.jpg';
   });
   this.buffers=[g.createBuffer(),g.createBuffer(),g.createBuffer()];
   const atlas=g.createTexture();
