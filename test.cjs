@@ -34,9 +34,23 @@ for(const arcade of [false,true]){
   for(const e of l.enemies)assert(!l.blocked(e.x,e.y,.14),'spawn inside wall');
   for(const o of l.gear)assert(!l.loot.some(v=>TK.distance(o,v)<.2),'overlapping loot');
   const renderer=Object.create(TKRenderer.prototype);
-  renderer.g={bindBuffer(){},bufferData(_,data){assert(data.every(Number.isFinite))}};
+  let batch;
+  renderer.g={bindBuffer(){},bufferData(_,data){assert(data.every(Number.isFinite));batch=data}};
   renderer.buffers=[0,1,2];
   console.log(arcade?'Nightmare':'Story',i+1,renderer.geometry(game,false)/3,renderer.geometry(game,true)/3,renderer.geometry(game,2)/3);
+  // Rotating the camera must rotate each sprite around its vertical axis.
+  for(const angle of [0,Math.PI/2,.72]){
+   renderer.billboardAngle=angle;
+   const count=renderer.geometry(game,2);
+   assert(count>0&&count%6===0);
+   for(let j=0;j<batch.length;j+=60){
+    const dx=batch[j+10]-batch[j],dy=batch[j+11]-batch[j+1];
+    assert(Math.abs(dx*Math.cos(angle)+dy*Math.sin(angle))<.00001);
+    assert(batch[j+2]>batch[j+22]);
+    assert(batch[j+3]<batch[j+13]&&batch[j+4]<batch[j+24]);
+    assert.equal(batch[j+9],-8);
+   }
+  }
   if(!arcade&&[1,4].includes(i))assert(l.enemies.every(e=>!game.visible(e)));
   for(let n=0;n<200&&i===game.index&&!game.won;n++){
    const p=game.player;
@@ -141,7 +155,7 @@ for(const line of [180,540,999,270]){
  assert.equal(els.game.width,context.canvas.width);
  assert.equal(els.game.height,context.canvas.height);
 }
-console.log('Retro resolution and overlay alignment passed');
+console.log('Sprite billboards, retro resolution and overlay alignment passed');
 els.minerName.value='   ';els.enrol.onsubmit({preventDefault:fn});if(!els.primary.hidden)throw Error('blank');
 els.minerName.value='Benjamin';els.enrol.onsubmit({preventDefault:fn});
 els.game.requestPointerLock=()=>listeners.pointerlockerror();els.primary.onclick();if(els.overlay.hidden||els.bindInfo.hidden)throw Error('denied');
