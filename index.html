@@ -124,14 +124,50 @@ input{width:85px;accent-color:var(--gold)}
 .small{margin:1vh 0}
 @media(max-width:700px){#panel h1{font-size:min(16vw,11vh)}#score{display:none}#minerTag{display:none}}
 @media(max-height:650px){#panel h1{font-size:10vh}#subtitle{font-size:15px}}
+/* Low-resolution scene, crisp native interface */
+:root{--ink:#120e14;--gold:#ffaf42;--mint:#a8e68e;--paper:#fff1cc}
+#game,#fx{image-rendering:pixelated}
+#art,#wizardArt{shape-rendering:crispEdges}
+#overlay{background:linear-gradient(90deg,#13090df5,#230e14be 54%,#290b0b44)}
+#panel h1{color:#ffdc86;letter-spacing:-.04em;-webkit-text-stroke:1px #fff0ae;text-shadow:0 3px #be5d1d,0 6px #912719,0 9px #561515,5px 12px #11090c}
+#title em{color:#f9481d;-webkit-text-stroke:1px #ff9a37;text-shadow:0 3px #aa2814,0 6px #731811,0 9px #42151a,5px 12px #11090c}
+#panel,#hud,#film p,#radio,#subtitle,#nameHint,#minerName,#pixels{font-family:Menlo,Consolas,monospace;font-style:normal}
+#subtitle{font-size:clamp(14px,1.9vh,18px)}
+#nameHint,#brief,#extra summary,#minerTag,#variant,#mix{color:#f4cd95}
+#primary,#secondary,#enlist,#pixels,#entry,#belt span,#hint:not(:empty){border-radius:0;clip-path:none;border:2px solid;border-color:#93847c #281c20 #190f14 #645553;box-shadow:0 0 0 2px #0e090e,inset 0 0 0 1px #140b0b}
+#entry,#pixels,#secondary,#belt span{background:repeating-linear-gradient(#2e2429 0 2px,#2a2126 2px 4px);color:var(--paper)}
+#pixels{padding:7px;cursor:pointer}
+#primary,#enlist{background:linear-gradient(#bf4222 0 48%,#ac2716 48%);color:#fff3bf;border-color:#ffab52 #61100d #450d0f #e86d2b;text-shadow:2px 2px #480c08}
+#primary:hover,#enlist:hover,#secondary:hover{background:#d44b18}
+#seal{border-radius:0;background:#160e12}
+#hud{background:linear-gradient(#0c0509b0,transparent 19%,transparent 77%,#10090cbb);text-shadow:2px 2px #0c0609}
+#hud:before{content:'';position:absolute;inset:auto 0 0;height:clamp(76px,13vh,102px);background:repeating-linear-gradient(90deg,#180e1140 0 2px,transparent 2px 6px),linear-gradient(#41373a,#201b20 12%,#100f14 89%,#382d30);border-top:3px solid #82756e;box-shadow:0 -3px #10090c,inset 0 4px #181114}
+#cross{width:4px;height:4px;border-radius:0;background:#fff2b0;box-shadow:0 0 0 1px #1c090b,8px 0 #fede78,-8px 0 #fede78,0 8px #fede78,0 -8px #fede78}
+#belt .on{background:#53211a;border-color:#ffca66 #c35421 #9d3913 #ffb84e;box-shadow:0 0 0 2px #180c0a,inset 0 0 0 2px #300e0b}
+#belt .empty{opacity:.63}
+#clarity{height:11px;outline:2px solid #090809;background:#47171c}
+#clarity i{background:repeating-linear-gradient(90deg,#191113 0 2px,transparent 2px 12px),linear-gradient(#ffbd53 0 24%,#f74823 24% 72%,#911d13 72%)}
+#ammo b{color:#ff5b29;font-family:Impact,Menlo,monospace;text-shadow:0 2px #891b10,2px 3px black}
+#hint:not(:empty){background:#1b1215e8;color:#ffe9b6}
+#film p{font-size:clamp(14px,2.7vh,30px);text-shadow:2px 2px #7d2f16}
+#film header,#hit,#chapter{color:#ffb13b}
+#guide{filter:drop-shadow(6px 6px #150c10)}
+@media(min-width:851px) and (pointer:fine){
+ #belt,#ammo{bottom:clamp(9px,2vh,20px)}
+ #abilities{bottom:clamp(8px,2vh,18px)}
+ #clarity{bottom:clamp(34px,6vh,52px)}
+ #inventory{bottom:clamp(82px,15vh,122px)}
+ #hint{bottom:clamp(90px,16vh,135px)}
+}
+@media(max-width:850px),(pointer:coarse){#hud:before{display:none}#ammo b{font-size:25px}#ammo small{max-width:29vw}}
 </style></head><body><canvas id="game" aria-label="Tiefer Kerker – Spielansicht"></canvas><canvas id="fx"></canvas><div id="hud" hidden><div id="abilities"><span id="pulse"></span><span id="dash"></span></div><div id="belt"></div><div id="lockmsg"></div><div id="minerTag"></div><div id="ammo"></div><div id="score"></div><div id="radio"></div><div id="boss"></div><div id="hit"></div><div id="goal"></div><div id="chapter"></div><div id="clarity"><i></i></div><div id="inventory"></div><div id="cross">·</div><div id="hint"></div></div><div id="overlay"><svg id="art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08161e"/><stop offset=".48" stop-color="#32616a"/><stop offset=".8" stop-color="#fb895b"/><stop offset="1" stop-color="#352634"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#170b17"/><stop offset=".48" stop-color="#a32a1a"/><stop offset=".8" stop-color="#ff7931"/><stop offset="1" stop-color="#352634"/></linearGradient>
  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe4a3"/><stop offset=".6" stop-color="#ff8447"/><stop offset="1" stop-color="#ef3e20"/></linearGradient>
  <radialGradient id="haze"><stop stop-color="#fc8855" stop-opacity=".48"/><stop offset="1" stop-color="#ff7c42" stop-opacity="0"/></radialGradient>
- <linearGradient id="shade"><stop stop-color="#060f15"/><stop offset=".28" stop-color="#060f15" stop-opacity=".91"/><stop offset=".65" stop-color="#060f15" stop-opacity="0"/></linearGradient>
+ <linearGradient id="shade"><stop stop-color="#120b12"/><stop offset=".28" stop-color="#120b12" stop-opacity=".91"/><stop offset=".65" stop-color="#120b12" stop-opacity="0"/></linearGradient>
  <path id="pine" d="M0 0L-5 23 -2 22 -10 37 -6 36 -14 54 -9 52 -19 71 -12 69 -21 85 -3 81 -2 98 2 98 3 81 20 85 12 70 18 72 9 50 14 55 6 36 10 38 3 22 5 24Z"/>
- <g id="gear" fill="none" stroke="#101c23"><circle r="41" stroke-width="8"/><circle r="33" stroke-width="2"/><circle r="6" stroke-width="6"/><path d="M-40 0H40 M0-40V40 M-28-28L28 28 M28-28L-28 28" stroke-width="4"/></g>
+ <g id="gear" fill="none" stroke="#1c0d13"><circle r="41" stroke-width="8"/><circle r="33" stroke-width="2"/><circle r="6" stroke-width="6"/><path d="M-40 0H40 M0-40V40 M-28-28L28 28 M28-28L-28 28" stroke-width="4"/></g>
  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
 </defs>
 <path fill="url(#sky)" d="M0 0H1440V900H0Z"/>
@@ -139,7 +175,7 @@ input{width:85px;accent-color:var(--gold)}
 <circle cx="1055" cy="381" r="257" fill="url(#sun)"/>
 <g fill="none" stroke="#ffdda5" opacity=".39"><circle cx="1055" cy="381" r="269"/><circle cx="1055" cy="381" r="298" stroke-dasharray="1 9"/></g>
 <g id="ridges"></g>
-<g fill="#101c23" stroke="#101c23">
+<g fill="#1c0d13" stroke="#1c0d13">
 <path d="M794 693L987 310H1014L830 693ZM998 684L1013 311H1032L1021 684ZM1122 675L1080 311H1101L1152 675Z"/>
 <path d="M993 319H1111V337H993ZM965 287H1121V303H965ZM977 225L1046 189 1112 218H977Z"/>
 <path fill="none" stroke-width="8" d="M982 224V291H1107V216M1012 334L1111 420H1011L1127 531H1003L1136 643H995L1125 532 1010 421 1097 336M861 609L1005 529 942 441 1014 397"/>
@@ -152,7 +188,7 @@ input{width:85px;accent-color:var(--gold)}
 <circle class="beacon" cx="1090" cy="123" r="4" fill="#ff5436" stroke="none"/>
 </g>
 <g id="nearTrees"></g>
-<path fill="#060e14" d="M0 663L524 572 723 640 805 687 938 707 1010 747 1198 698 1320 634 1440 555V900H0Z"/>
+<path fill="#110c13" d="M0 663L524 572 723 640 805 687 938 707 1010 747 1198 698 1320 634 1440 555V900H0Z"/>
 <g fill="#050b0e" transform="translate(958 629)">
  <path d="M-27 30L-11 20Q-21-5 0-7Q20-7 12 18L25 31 33 65 23 72 18 56 18 81 22 133H8L0 90 -11 133H-24L-16 78 -22 55 -29 74 -37 68Z"/>
  <path d="M-18 6Q-17-13 0-13Q18-13 18 6H25V11H-18ZM-35 33H-16V76H-35Z"/>
@@ -163,7 +199,7 @@ input{width:85px;accent-color:var(--gold)}
 <path d="M0 0H1440V900H0Z" fill="url(#shade)"/>
 <path d="M0 0H1440V900H0Z" opacity=".11" filter="url(#grain)"/>
 </svg><div id="panel"><div id="guide"><svg id="wizardArt" viewBox="0 0 2100 1360" role="img" aria-label="B. L., der Schachtzauberer">
-<defs><linearGradient id="robe" x2=".3" y2="1"><stop stop-color="#418d94"/><stop offset="1" stop-color="#113042"/></linearGradient><radialGradient id="magic"><stop stop-color="#ffef93" stop-opacity=".85"/><stop offset="1" stop-color="#ffa943" stop-opacity="0"/></radialGradient></defs>
+<defs><linearGradient id="robe" x2=".3" y2="1"><stop stop-color="#9e3b2e"/><stop offset="1" stop-color="#361822"/></linearGradient><radialGradient id="magic"><stop stop-color="#ffef93" stop-opacity=".85"/><stop offset="1" stop-color="#ffa943" stop-opacity="0"/></radialGradient></defs>
 <ellipse cx="695" cy="1270" rx="612" ry="68" fill="#030e17" opacity=".6"/>
 <g stroke="#ffdfa1" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="url(#robe)">
 <path d="M550 1015Q550 1050 430 1075C45 1160 170 1280 365 1252Q412 1242 452 1220Q500 1259 590 1260Q634 1160 655 1014ZM705 1015L655 1260C720 1304 810 1180 910 1240Q1080 1334 1167 1258C1196 1171 982 1230 930 1163L875 1015Z" fill="#152938"/>
@@ -189,7 +225,7 @@ input{width:85px;accent-color:var(--gold)}
 <div id="bindInfo" role="status" hidden></div><button id="variant">Kampagne</button><button id="primary">Spielen</button><button id="secondary" hidden>Fortsetzen</button><button id="home" hidden>Zum Hauptmenü</button>
 <div id="brief">Q · Zauberer rufen　 /　 Leertaste · Szene überspringen</div>
 
-<div class="small"><button id="sound" aria-label="Ton umschalten">Ton an</button><button id="full">Vollbild</button></div><details id="extra"><summary>Steuerung & Einstellungen</summary><div id="mix"><label>Maus<input id="sens" type="range" min="20" max="240" value="100"></label><label>Musik<input id="music" type="range" min="0" max="100" value="42"></label></div><div id="controls">WASD  Gehen　 Maus  Blick　 E  Benutzen<br>Shift  Rennen　 Leertaste  Abwehr　 Esc  Pause</div></details><div id="storycredit">Geschichte von Romeo Madjidi</div></div></div><section id="film" hidden><header id="slate"></header><div><p id="verse"></p><div id="skipFilm">Leertaste oder Klick · Überspringen</div></div></section><div id="familiar" hidden><svg viewBox="0 0 2100 1360"><use href="#wizardArt" width="2100" height="1360"/></svg></div><div id="touch" hidden><div><button data-key="w">↑</button><div><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div></div><div><button data-key="q">Q</button><button data-key="f">◎</button><button data-key="r">R</button><button data-key="e">E</button><button data-key="g">G</button><button data-key=" ">↥</button><button data-key="escape">Ⅱ</button></div></div><script>(function(root){'use strict';
+<div class="small"><button id="sound" aria-label="Ton umschalten">Ton an</button><button id="full">Vollbild</button></div><details id="extra"><summary>Steuerung & Einstellungen</summary><div id="mix"><label for="pixels">Pixelgröße</label><select id="pixels"><option value="180">Grob · 180p</option><option value="270" selected>Retro · 270p</option><option value="540">Fein · 540p</option></select><label>Maus<input id="sens" type="range" min="20" max="240" value="100"></label><label>Musik<input id="music" type="range" min="0" max="100" value="42"></label></div><div id="controls">WASD  Gehen　 Maus  Blick　 E  Benutzen<br>Shift  Rennen　 Leertaste  Abwehr　 Esc  Pause</div></details><div id="storycredit">Geschichte von Romeo Madjidi</div></div></div><section id="film" hidden><header id="slate"></header><div><p id="verse"></p><div id="skipFilm">Leertaste oder Klick · Überspringen</div></div></section><div id="familiar" hidden><svg viewBox="0 0 2100 1360"><use href="#wizardArt" width="2100" height="1360"/></svg></div><div id="touch" hidden><div><button data-key="w">↑</button><div><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div></div><div><button data-key="q">Q</button><button data-key="f">◎</button><button data-key="r">R</button><button data-key="e">E</button><button data-key="g">G</button><button data-key=" ">↥</button><button data-key="escape">Ⅱ</button></div></div><script>(function(root){'use strict';
 // Hand-authored room and passage layouts. Coordinates are cell centers.
 const rect=(x,y,w,h)=>[x,y,w,h];
 const item=(id,x,y)=>({id,x:x+.5,y:y+.5});
@@ -827,7 +863,7 @@ class TKRenderer {
  constructor(canvas){
   this.canvas=canvas;
   this.ctx=document.querySelector('#fx').getContext('2d');
-  const g=this.g=canvas.getContext('webgl',{antialias:true,alpha:false});
+  const g=this.g=canvas.getContext('webgl',{antialias:false,alpha:false});
   if(!g){document.body.innerText="Dieses Spiel benötigt WebGL. Aktiviere die Grafikbeschleunigung im Browser.";throw Error('WebGL unavailable')}
   const program=this.program=g.createProgram();
   function shader(type,src){
@@ -853,6 +889,22 @@ class TKRenderer {
    varying vec3 v,n,c;
    varying float e;
    uniform vec3 eye,mist;
+   // Fixed 4x4 Bayer screen, independent of the camera and frame rate.
+   float bayer2(vec2 xy){
+    vec2 p=mod(floor(xy),2.);
+    return 2.*p.x+3.*p.y-4.*p.x*p.y;
+   }
+   vec3 ironPalette(vec3 color){
+    float grey=dot(color,vec3(.299,.587,.114));
+    color=mix(vec3(grey),color,1.24);
+    color=(color-.22)*1.12+.22;
+    color+=vec3(.05,.022,.006)*smoothstep(.15,.65,grey);
+    color=max(color,vec3(.048,.028,.066));
+    vec2 p=gl_FragCoord.xy;
+    float d=(4.*bayer2(p)+bayer2(p*.5)+.5)/16.-.5;
+    vec3 steps=vec3(19.,17.,15.);
+    return floor(clamp(color,0.,1.)*steps+.5+d*.72)/steps;
+   }
    uniform vec3 lights[8];
    uniform vec3 echo;
    uniform float t,flash,hand;uniform sampler2D rockMap,groundMap,woodMap;
@@ -865,13 +917,13 @@ class TKRenderer {
     vec3 N=dot(n,v)>0.?-n:n;
     float shade=.68+.32*dot(N,normalize(vec3(-.6,.5,.75)));
     float lamp=(1.68+flash*3.+.06*sin(t*5.)+.035*sin(t*11.))/(1.+.62*d*d);
-    vec3 light=vec3(.14,.29,.39)*shade+vec3(.85,.89,.83)*lamp*.68*(.4+.6*max(0.,dot(N,normalize(-v))));
+    vec3 light=vec3(.30,.19,.24)*shade+vec3(1.,.79,.58)*lamp*.68*(.4+.6*max(0.,dot(N,normalize(-v))));
     for(int i=0;i<8;i++){
      vec3 dist=lights[i]-world;
      float f=1./(1.+dot(dist,dist)*3.1);
-     light+=(i<4?vec3(4.5,1.57,.35):vec3(.08,1.53,1.88))*f*(.36+.64*max(0.,dot(N,normalize(dist))));
+     light+=(i<4?vec3(5.4,1.28,.19):vec3(.19,1.24,1.54))*f*(.36+.64*max(0.,dot(N,normalize(dist))));
     }
-    float grain=hash(floor(world*190.))*.115+hash(floor(world*47.))*.09;
+    float grain=hash(floor(world*38.))*.115+hash(floor(world*15.))*.09;
     float ao=1.;
     if(world.z<.004){
      vec2 grid=abs(fract(world.xy)-.5);
@@ -891,7 +943,8 @@ class TKRenderer {
     float fres=pow(max(0.,1.-abs(dot(N,normalize(v)))),3.);
     float wet=step(.51,tex.r)*.15+.04;
     rgb+=fres*wet*vec3(.14,.68,.75);
-    rgb=mix(rgb,mist,1.-exp(-.081*d));
+    vec3 fogColor=mix(mist,vec3(.27,.066,.049),.43);
+    rgb=mix(rgb,fogColor,1.-exp(-.068*d));
     if(hand>.5){
      rgb=c*(.55+max(0.,dot(N,normalize(vec3(-.4,-.8,1.))))*.92)+c*max(0.,e);
      rgb+=fres*vec3(.08,.27,.33)+flash*vec3(.55,.28,.05);
@@ -903,7 +956,7 @@ class TKRenderer {
      rgb+=vec3(.05,.81,.76)*(band*.85+wake*(fres+.4*contour));
     }
     rgb=pow(max(vec3(0.),rgb),vec3(.89));
-    gl_FragColor=vec4(rgb,1.);
+    gl_FragColor=vec4(ironPalette(rgb),1.);
    }`);
   g.linkProgram(program);if(!g.getProgramParameter(program,g.LINK_STATUS))throw Error(g.getProgramInfoLog(program));
   g.useProgram(program);g.enable(g.DEPTH_TEST);
@@ -916,7 +969,7 @@ class TKRenderer {
       g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,texture);
       if(source instanceof Uint8Array)g.texImage2D(g.TEXTURE_2D,0,g.RGBA,256,256,0,g.RGBA,g.UNSIGNED_BYTE,source);
       else g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,source);
-      g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);
+      g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);
     };
     const pixels=new Uint8Array(256*256*4);
     for(let y=0;y<256;y++)for(let x=0;x<256;x++){
@@ -933,9 +986,11 @@ class TKRenderer {
   this.resize();
  }
  resize(){
-  let scale=Math.min(devicePixelRatio,1.5,1800/Math.max(innerWidth,innerHeight));
+  // Scale the scene and effects together. DOM text remains at native resolution.
+  const scale=Math.min(1,(this.lines||270)/Math.min(innerWidth,innerHeight),1080/Math.max(innerWidth,innerHeight));
   this.w=this.canvas.width=this.ctx.canvas.width=Math.round(innerWidth*scale);
   this.h=this.canvas.height=this.ctx.canvas.height=Math.round(innerHeight*scale);
+  this.ctx.imageSmoothingEnabled=false;
   this.g.viewport(0,0,this.w,this.h);
  }
  geometry(game,dynamic){
@@ -982,7 +1037,7 @@ class TKRenderer {
   };
     if(dynamic===2){
    // First-person prop, rendered in separate camera space.
-   const brass=0xc58a4c,blue=0x203944,edge=0x5c7781,black=0x101a22;
+   const brass=0xde7731,blue=0x41404a,edge=0x99938c,black=0x17121c;
    if(game.slot<0)return 0;
    const electric=game.slot===1?0x50f6dc:game.slot===2?0xb094fa:0xf8a950;
    beam([-.03,.08,-.32],[.27,0,-.106],.128,.128,0x203136);
@@ -1338,7 +1393,7 @@ class TKRenderer {
       if(age<.7)for(let j=0;j<14;j++)stone(x+age*.44*Math.cos(j*2.4),y+age*.44*Math.sin(j*2.4),z*(j/14)+age*(1-age),.026,.025,.046,0xe68c47,1-age);
       continue;
     }
-    let scale=e.boss?1.26:1,body=e.stun>0?(t-e.ping<1.8?0x43ada5:0xc2523b):e.caster?0x852114:e.fast?0x402044:0x232332;
+    let scale=e.boss?1.26:1,body=e.stun>0?(t-e.ping<1.8?0x43ada5:0xc2523b):e.caster?0xa92716:e.fast?0x71304b:0x543032;
     const pt=(f,b,h)=>[x+scale*(f*Math.cos(a)-b*Math.sin(a)),y+scale*(f*Math.sin(a)+b*Math.cos(a)),h+base];
     if(e.caster)for(let k=0;k<7;k++)stone(...pt(0,.24*Math.cos(t+k*.898),z+.25*Math.sin(t+k*.898)),.032,.032,.032,0xff7022,1.2);
     if(e.id==='wormbeast'){
@@ -1357,7 +1412,14 @@ class TKRenderer {
     }
     let stride=e.alert&&!e.wind?Math.sin(t*(e.fast?12:7)+e.i)*.13:0;
     stone(x,y,base+z*.57,.185*scale,.18*scale,z*.46,body);
-    stone(x,y,base+z,.135*scale,.135*scale,.155*scale,0xd3c1a8);
+    stone(x,y,base+z,.135*scale,.135*scale,.155*scale,0xe3bc8a);
+    for(const side of [-1,1]){
+     const horn=pt(-.035,side*.19,z+.16);
+     beam(pt(0,side*.09,z+.07),horn,.074,.071,0x85482a);
+     beam(horn,pt(.065,side*.22,z+.225),.038,.036,0xe5bb79);
+     box(...pt(.107,side*.052,z+.014),.049,.082,.054,0x220f19);
+     stone(...pt(-.012,side*.187,z*.79),.106,.084,.093,0x803525);
+    }
     if(e.wind>0||e.stun>0){
      for(let j=0;j<13;j++){
       const angle=t*5+j*.483;
@@ -1371,7 +1433,7 @@ class TKRenderer {
       const shoulder=pt(0,s*.153,z*.77),elbow=pt(-.054,s*.257,z*.51),hand=pt(e.wind?.38:.14-stride*s,s*.192,e.wind?z*.81:z*.34);
       beam(shoulder,elbow,.084,.085,body);beam(elbow,hand,.055,.072,0x61454a);
       for(let j=0;j<3;j++)beam(hand,pt((e.wind?.48:.23-stride*s),s*(.163+j*.031),hand[2]-base-.07),.016,.016,0xe2be87);
-      box(...pt(.116,s*.051,z+.01),.035,.035,.025,e.wind?0xfff8ac:0xff470f,2);
+      box(...pt(.14,s*.051,z+.01),.035,.051,.028,e.wind?0xfff8ac:0xff470f,2);
       beam(pt(.018,s*.096,z+.055),pt(-.053,s*.143,z+(e.fast?.16:.235)),.029,.035,0x513039);
       if(e.boss)beam(pt(0,s*.084,z+.05),pt(-.05,s*.2,z+.28),.046,.055,0xf5a240,.69);
       for(let j=0;j<4;j++)beam(pt(.148,0,z*.8-j*.055),pt(.075,s*.14,z*.75-j*.055),.016,.02,e.wind?0xffd388:0xee5021,e.wind?1.6:.59);
@@ -1405,7 +1467,7 @@ class TKRenderer {
   for(const item of game.level.gear)if(!item.taken&&reached(item))marker(item.x,item.y,'#ffc064',.55);
   const dest=game.objective()[0];marker(dest.x,dest.y,'#fff6b8',.72);
   g.rotate(p.angle+Math.PI/2);
-  g.strokeStyle='#7becdb';g.lineWidth=2;
+  g.strokeStyle='#7becdb';g.lineWidth=Math.max(1,h/310);
   g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.stroke();
   g.fillStyle='#fff';g.beginPath();g.moveTo(0,-cell*.72);g.lineTo(-cell*.52,cell*.55);g.lineTo(cell*.52,cell*.55);g.closePath();g.fill();
   g.restore();
@@ -1415,21 +1477,21 @@ class TKRenderer {
     if(game.slot===2&&z>.78){
       const r=h*.434;
       g.save();g.fillStyle='rgba(2,7,10,'+((z-.78)*4.5)+')';g.beginPath();g.rect(0,0,w,h);g.arc(w/2,h/2,r,0,Math.PI*2,true);g.fill('evenodd');
-      g.translate(w/2,h/2);g.strokeStyle='#091917';g.lineWidth=1.6;
-      for(let i=0;i<4;i++){g.rotate(Math.PI/2);g.beginPath();g.moveTo(10,0);g.lineTo(r,0);g.stroke();
+      g.translate(w/2,h/2);g.strokeStyle='#091917';g.lineWidth=Math.max(1,h/360);
+      for(let i=0;i<4;i++){g.rotate(Math.PI/2);g.beginPath();g.moveTo(h*.018,0);g.lineTo(r,0);g.stroke();
        for(let j=1;j<9;j++)g.fillRect(r*j/10,-4,1.5,8)}
       g.restore();
     }
     if(game.flash>.056&&game.slot!==1){
-      const x=w*.5+h*.156*(1-z),y=h*(.52+.126*(1-z));
+      const x=w*.5+h*.02*(1-z),y=h*(.52+.126*(1-z));
       const gr=g.createRadialGradient(x,y,1,x,y,h*.138);
       gr.addColorStop(0,'#fff6b8');gr.addColorStop(.24,'#ffb03eaa');gr.addColorStop(1,'#ff9b2700');
       g.fillStyle=gr;g.fillRect(x-h*.14,y-h*.14,h*.28,h*.28);
     }
     g.save();g.translate(w/2,h/2);
     if(game.hitTime>0){
-      g.strokeStyle=game.critical?'#ff965b':'#f5f3ed';g.lineWidth=2.5;
-      for(let j=0;j<4;j++){g.rotate(Math.PI/2);g.beginPath();g.moveTo(6,6);g.lineTo(14,14);g.stroke()}
+      g.strokeStyle=game.critical?'#ff965b':'#f5f3ed';g.lineWidth=Math.max(1,h/270);
+      for(let j=0;j<4;j++){g.rotate(Math.PI/2);g.beginPath();g.moveTo(h*.011,h*.011);g.lineTo(h*.026,h*.026);g.stroke()}
     }
     g.restore();
     if(game.hurt>0){
@@ -1466,7 +1528,7 @@ class TKRenderer {
     const strike=Math.sin(game.swing/.45*Math.PI);
     const sway=(p.moving?.004:0)*Math.cos(p.walk);
     g.uniform1f(this.u('hand'),1);
-    g.uniform3fv(this.u('eye'),[.04*kick-.1*strike,-rest*.145+.125*strike+sway,.046+(game.slot===1?.046:game.slot===2?.04:0)+.064*rest+.16*lower-.014*kick+sway]);
+    g.uniform3fv(this.u('eye'),[.04*kick-.1*strike,-rest*.018+.115*strike+sway,.046+(game.slot===1?.046:game.slot===2?.04:0)+.064*rest+.16*lower-.014*kick+sway]);
     g.uniform2f(this.u('dir'),1,0);g.uniform1f(this.u('tilt'),.2*lower-.036*kick);
     g.uniform1f(this.u('lens'),1.34);
    }
@@ -1811,8 +1873,8 @@ function landscape(){
   }
   $(near?'nearTrees':'ridges').innerHTML+='<g fill="'+color+'"><path d="'+points+'V900Z"/>'+shapes+'</g>';
  }
- ridge(414,'#50616a',0,false);ridge(483,'#344e5a',.36,false);
- ridge(555,'#213d47',.55,false);ridge(660,'#0c1a21',1.33,true);
+ ridge(414,'#94362a',0,false);ridge(483,'#642029',.36,false);
+ ridge(555,'#381721',.55,false);ridge(660,'#210e16',1.33,true);
 }
 landscape();
 function menu(which){mode=which;$('guide').hidden=which!=='menu'&&which!=='win';$('art').style.display=which!=='menu'&&which!=='win'?'none':'';
@@ -1868,6 +1930,15 @@ function menu(which){mode=which;$('guide').hidden=which!=='menu'&&which!=='win';
   }
  }
 }
+const resolution=$('pixels');
+function applyResolution(value){
+ const lines=Number(value);
+ renderer.lines=[180,270,540].includes(lines)?lines:270;
+ resolution.value=String(renderer.lines);
+ renderer.resize();
+}
+applyResolution(readSetting('pixels'));
+resolution.onchange=()=>{applyResolution(resolution.value);writeSetting('pixels',renderer.lines)};
 $('minerName').value=readSetting('last')||'';
 $('enrol').onsubmit=e=>{e.preventDefault();setProfile()};
 $('changeName').onclick=promptName;
@@ -2002,7 +2073,7 @@ function indicators(){
 function frame(t){const dt=Math.min(.06,(t-last)/1000);last=t;const now=t/1000;if(mode==='play'&&!touchOnly&&document.pointerLockElement!==canvas)menu('pause');if(mode==='play'){if(film){cinema(dt,now);requestAnimationFrame(frame);return}
  elapsed+=dt;game.update(dt,{forward:+down('w','arrowup')-+down('s','arrowdown'),strafe:+down('d')-+down('a'),turn:+down('arrowright')-+down('arrowleft'),run:down('shift')});sound.update(game);
  const haze=game.index===0?Math.max(0,1-game.time/1.65):game.fumes*.26;
- const filter=haze>0?'blur('+(haze*3.1).toFixed(1)+'px)':'none';
+ const filter=haze>0?'contrast('+(1-haze*.33).toFixed(2)+') saturate('+(1-haze*.64).toFixed(2)+')':'none';
  if(canvas.style.filter!==filter)canvas.style.filter=filter;
  if(game.time>radioUntil)display('radio','');
  const status='<small>'+game.spec.name.toUpperCase()+(game.slot===1?(game.trigger?' · '+Math.round(game.rotor*100)+' %':' · HALTEN'):'')+'</small>'+(game.slot<0?'V · Abwehr':game.reloadTime?'NACHLADEN …':(game.rounds?'':'R　')+'<b>'+game.rounds+'</b> / '+game.reserve);
