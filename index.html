@@ -1613,7 +1613,9 @@ class TKRenderer {
  }
  drawViewModel(game){
     const {ctx:g,w,h}=this,p=game.player,z=game.zoom;
-    const progress=game.motion&&game.stroke?1-game.cool/game.stroke:0;\n    const q=game.motion&&game.cool?Math.sin(Math.PI*Math.min(1,game.cool/game.stroke)):0;\n    const jab=game.motion==='thrust'?Math.sin(Math.PI*Math.min(1,progress/.72)):0;
+    const progress=game.motion&&game.stroke?1-game.cool/game.stroke:0;
+    const q=game.motion&&game.cool?Math.sin(Math.PI*Math.min(1,game.cool/game.stroke)):0;
+    const jab=game.motion==='thrust'?Math.sin(Math.PI*Math.min(1,progress/.72)):0;
     const bob=p.moving?Math.sin(p.walk)*.014:0,lower=game.switchTime*.68;
     function paint(id,x,y,scale,flip=false,angle=0){
      const [u,v]=sprites[id],size=Math.round(h*scale);
