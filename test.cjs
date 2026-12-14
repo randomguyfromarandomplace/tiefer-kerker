@@ -134,6 +134,14 @@ env.globalThis=env;
 const code=s.split('<script>').slice(1).map(a=>a.split('</script>')[0]).join('\n').replace('game.emit=notify','globalThis.testgame=game;game.emit=notify');
 new Function(...Object.keys(env),code.replace('class Inventory','class Inventory').replace('const W=30','const TKLevels=globalThis.TKLevels;const W=30').replace('const $=id','const {TK,TKLevels,TKSound}=globalThis;const $=id'))(...Object.values(env));
 frame(10);
+assert.equal(els.game.width,480);assert.equal(els.game.height,270);
+for(const line of [180,540,999,270]){
+ els.pixels.value=String(line);els.pixels.onchange();
+ assert.equal(els.game.height,line===999?270:line);
+ assert.equal(els.game.width,context.canvas.width);
+ assert.equal(els.game.height,context.canvas.height);
+}
+console.log('Retro resolution and overlay alignment passed');
 els.minerName.value='   ';els.enrol.onsubmit({preventDefault:fn});if(!els.primary.hidden)throw Error('blank');
 els.minerName.value='Benjamin';els.enrol.onsubmit({preventDefault:fn});
 els.game.requestPointerLock=()=>listeners.pointerlockerror();els.primary.onclick();if(els.overlay.hidden||els.bindInfo.hidden)throw Error('denied');
